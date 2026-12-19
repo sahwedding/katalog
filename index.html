@@ -379,6 +379,80 @@
       color: var(--accent-light);
       text-decoration: none;
     }
+
+    /* Modal Live Preview HP */
+    .preview-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 51, 36, 0.78);
+      backdrop-filter: blur(4px);
+      z-index: 9999;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .preview-modal.active {
+      display: flex;
+    }
+
+    .phone-frame {
+      width: 100%;
+      max-width: 390px;
+      height: 85vh;
+      max-height: 760px;
+      background: #000;
+      border-radius: 32px;
+      padding: 12px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+      border: 3px solid var(--accent);
+    }
+
+    .phone-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 4px 10px 10px;
+      color: #fff;
+      font-size: 0.85rem;
+    }
+
+    .phone-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .phone-header a {
+      color: var(--accent-light);
+      text-decoration: none;
+      font-size: 0.78rem;
+    }
+
+    .close-modal {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      border: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .phone-frame iframe {
+      width: 100%;
+      flex: 1;
+      border: none;
+      border-radius: 22px;
+      background: #fff;
+    }
   </style>
 </head>
 <body>
@@ -406,7 +480,7 @@
     <!-- Grid Katalog -->
     <div class="catalog-grid" id="catalogGrid">
 
-      <!-- Item 1: Denim & Lily (Live Demo) -->
+      <!-- Item 1: Denim & Lily (Live Demo Popup HP) -->
       <div class="card" data-category="denim">
         <div class="card-thumb thumb-denim">
           <span class="thumb-tag">Best Seller</span>
@@ -427,7 +501,7 @@
             <span class="price-old">Rp120.000</span>
           </div>
           <div class="card-actions">
-            <a class="btn btn-preview" href="https://sahwedding.github.io/nurdanriandi/" target="_blank">Live Demo</a>
+            <button class="btn btn-preview" onclick="openPreview('https://sahwedding.github.io/nurdanriandi/', 'Royal Denim & Lily')">Live Demo</button>
             <a class="btn btn-order" href="https://wa.me/6282280688504?text=Halo%20S.A.H%20WEDDING%2C%20saya%20mau%20pesan%20tema%20*Royal%20Denim%20%26%20Lily*%20(Rp75.000)." target="_blank">Pesan Tema</a>
           </div>
         </div>
@@ -538,6 +612,20 @@
     <p>Pemesanan & Informasi: <a href="https://wa.me/6282280688504" target="_blank">0822-8068-8504</a></p>
   </footer>
 
+  <!-- Modal Live Preview -->
+  <div class="preview-modal" id="previewModal" onclick="closePreview()">
+    <div class="phone-frame" onclick="event.stopPropagation()">
+      <div class="phone-header">
+        <span id="previewTitle">Live Demo</span>
+        <div class="phone-header-actions">
+          <a id="previewExternal" href="#" target="_blank">Buka Fullscreen ↗</a>
+          <button class="close-modal" onclick="closePreview()" aria-label="Tutup">×</button>
+        </div>
+      </div>
+      <iframe id="previewFrame" src=""></iframe>
+    </div>
+  </div>
+
   <script>
     function filterCatalog(category, btnElement) {
       const buttons = document.querySelectorAll('.filter-btn');
@@ -552,6 +640,20 @@
           card.style.display = 'none';
         }
       });
+    }
+
+    function openPreview(url, title) {
+      document.getElementById('previewTitle').textContent = title;
+      document.getElementById('previewFrame').src = url;
+      document.getElementById('previewExternal').href = url;
+      document.getElementById('previewModal').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closePreview() {
+      document.getElementById('previewModal').classList.remove('active');
+      document.getElementById('previewFrame').src = '';
+      document.body.style.overflow = '';
     }
   </script>
 </body>
