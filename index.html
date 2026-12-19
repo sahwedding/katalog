@@ -1,229 +1,558 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>S.A.H Wedding Service | Katalog Undangan Digital & Seserahan</title>
-<meta name="description" content="Katalog S.A.H Wedding Service: undangan digital web, undangan video, dan jasa seserahan.">
-<link rel="icon" href="logosah.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
-<style>
-:root{
-  --zamrud:#124D3C; --zamrud-tua:#0C3529; --emas:#D9B56B; --emas-tua:#A98536;
-  --gading:#FBF7EE; --kertas:#FFFFFF; --teks:#1B2B25; --teks-lembut:#5B6B64;
-  --garis:#E6DEC9;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:'Manrope',system-ui,sans-serif;background:var(--gading);color:var(--teks);line-height:1.65}
-h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;line-height:1.15}
-a{color:inherit}
-:focus-visible{outline:3px solid var(--emas);outline-offset:3px}
-.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Katalog Undangan Digital — S.A.H WEDDING</title>
 
-/* Header */
-header{position:sticky;top:0;z-index:10;background:rgba(251,247,238,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--garis)}
-.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
-.merek{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:'Cormorant Garamond',serif;font-weight:700;font-size:1.25rem;color:var(--zamrud)}
-.logo{display:block;aspect-ratio:1;border-radius:50%;overflow:hidden;background:var(--zamrud)}
-.logo img{width:100%;height:100%;object-fit:cover;transform:scale(1.09);display:block}
-.merek .logo{width:38px}
-.nav a.link{font-size:.95rem;text-decoration:none;color:var(--teks-lembut);margin-left:20px}
-.nav a.link:hover{color:var(--zamrud)}
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="logosah.png" />
 
-/* Hero */
-.hero{background:var(--zamrud);color:var(--gading);position:relative;overflow:hidden}
-.hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center;padding-top:72px;padding-bottom:72px}
-.hero h1{font-size:clamp(2.4rem,5.5vw,4rem);margin-bottom:16px}
-.hero p{max-width:46ch;color:#DCE7E1;margin-bottom:28px}
-.hero .logo{width:min(100%,340px);justify-self:center;box-shadow:0 0 0 2px var(--emas),0 0 0 14px rgba(217,181,107,.18)}
-.tombol{display:inline-block;background:var(--emas);color:var(--zamrud-tua);font-weight:700;text-decoration:none;padding:12px 24px;border-radius:999px;border:2px solid var(--emas);transition:background .2s,color .2s}
-.tombol:hover{background:transparent;color:var(--emas)}
-.tombol.garis{background:transparent;color:var(--gading);border-color:rgba(251,247,238,.5);margin-left:8px}
-.tombol.garis:hover{border-color:var(--emas);color:var(--emas)}
+  <!-- Preview WhatsApp / Social Media -->
+  <meta property="og:title" content="Katalog Undangan Digital — S.A.H WEDDING" />
+  <meta property="og:description" content="Pilih desain undangan pernikahan digital impian Anda dengan fitur lengkap, animasi elegan, dan link khusus untuk setiap tamu." />
+  <meta property="og:image" content="https://sahwedding.github.io/logosah.png" />
+  <meta property="og:url" content="https://sahwedding.github.io/" />
+  <meta property="og:type" content="website" />
 
-/* Katalog */
-section{padding:72px 0}
-.judul{margin-bottom:28px}
-.judul h2{font-size:clamp(1.9rem,4vw,2.6rem);color:var(--zamrud);margin-bottom:6px}
-.judul p{color:var(--teks-lembut);max-width:56ch}
-.filter{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
-.filter button{font:inherit;font-size:.92rem;padding:8px 18px;border-radius:999px;border:1.5px solid var(--zamrud);background:transparent;color:var(--zamrud);cursor:pointer;transition:background .2s,color .2s}
-.filter button[aria-pressed="true"]{background:var(--zamrud);color:var(--gading)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:22px}
-.kartu{background:var(--kertas);border:1px solid var(--garis);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
-.thumb{height:170px;background:var(--zamrud);position:relative;display:flex;align-items:flex-end;padding:14px 16px}
-.thumb::before,.thumb::after{content:"";position:absolute;border-radius:50%}
-.thumb::before{width:120px;height:120px;background:var(--gading);left:24px;top:24px}
-.thumb::after{width:120px;height:120px;border:3px solid var(--emas);left:84px;top:24px}
-.thumb.video{background:var(--zamrud-tua)}
-.thumb.seserahan{background:#F1E6CC}
-.thumb.seserahan::before{background:var(--zamrud)}
-.thumb .tag{position:relative;z-index:1;margin-left:auto;font-size:.8rem;background:var(--emas);color:var(--zamrud-tua);padding:3px 12px;border-radius:999px;font-weight:700}
-.isi{padding:20px;display:flex;flex-direction:column;gap:10px;flex:1}
-.isi h3{font-size:1.5rem;color:var(--zamrud)}
-.isi p{font-size:.95rem;color:var(--teks-lembut)}
-.isi ul{list-style:none;font-size:.9rem;display:grid;gap:4px}
-.isi li::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--emas);margin-right:10px}
-.harga{margin-top:auto;padding-top:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--garis)}
-.harga strong{font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--emas-tua)}
-.harga a{font-size:.9rem;font-weight:700;text-decoration:none;background:var(--zamrud);color:var(--gading);padding:9px 16px;border-radius:999px}
-.harga a:hover{background:var(--zamrud-tua)}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0f4c36;      /* Emerald sesuai logo S.A.H */
+      --primary-dark: #093324;
+      --accent: #c9a959;       /* Gold sesuai lingkaran logo */
+      --accent-light: #f3e6c8;
+      --bg: #f6f8f7;
+      --card-bg: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e2e8e4;
+    }
 
-/* Cara pesan */
-.cara{background:var(--kertas);border-top:1px solid var(--garis);border-bottom:1px solid var(--garis)}
-.langkah{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;counter-reset:l;list-style:none}
-.langkah li{counter-increment:l;padding-left:52px;position:relative}
-.langkah li::before{content:counter(l);position:absolute;left:0;top:0;width:38px;height:38px;border-radius:50%;background:var(--zamrud);color:var(--emas);font-family:'Cormorant Garamond',serif;font-weight:700;font-size:1.2rem;display:grid;place-items:center}
-.langkah h3{font-size:1.25rem;color:var(--zamrud)}
-.langkah p{font-size:.93rem;color:var(--teks-lembut)}
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-/* Kontak */
-.kontak{background:var(--zamrud);color:var(--gading);text-align:center}
-.kontak h2{font-size:clamp(1.9rem,4vw,2.6rem);margin-bottom:10px}
-.kontak p{color:#DCE7E1;margin-bottom:24px}
-footer{background:var(--zamrud-tua);color:#A9BDB4;text-align:center;font-size:.85rem;padding:20px}
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
 
-@media (max-width:760px){
-  .hero .wrap{grid-template-columns:1fr;padding-top:48px;padding-bottom:48px}
-  .hero .logo{order:-1;width:180px;justify-self:start}
-  .nav a.link{display:none}
-  .tombol.garis{margin:10px 0 0}
-}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-</style>
+    /* Header & Hero */
+    header {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+      color: #ffffff;
+      padding: 44px 20px 68px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::after {
+      content: "";
+      position: absolute;
+      bottom: -24px;
+      left: 0;
+      right: 0;
+      height: 48px;
+      background: var(--bg);
+      border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+    }
+
+    .brand-logo {
+      width: 100px;
+      height: 100px;
+      object-fit: cover;
+      border-radius: 50%;
+      margin: 0 auto 14px;
+      display: block;
+      border: 2.5px solid var(--accent);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+      background-color: #0f4c36;
+    }
+
+    .brand-badge {
+      display: inline-block;
+      padding: 5px 16px;
+      border: 1px solid rgba(201, 169, 89, 0.65);
+      border-radius: 999px;
+      font-size: 0.76rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent-light);
+      margin-bottom: 12px;
+    }
+
+    header h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.1rem, 5vw, 3.2rem);
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+    }
+
+    header p {
+      max-width: 560px;
+      margin: 0 auto 24px;
+      font-size: 0.95rem;
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .hero-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent);
+      color: #093324;
+      text-decoration: none;
+      padding: 12px 26px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      transition: transform 0.2s, opacity 0.2s;
+      box-shadow: 0 8px 20px rgba(201, 169, 89, 0.35);
+    }
+
+    .hero-btn:hover {
+      transform: translateY(-2px);
+      opacity: 0.95;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 20px 60px;
+    }
+
+    /* Filter Tabs */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 32px;
+    }
+
+    .filter-btn {
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    /* Catalog Grid */
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 18px rgba(9, 51, 36, 0.05);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 28px rgba(9, 51, 36, 0.12);
+    }
+
+    .card-thumb {
+      height: 190px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: #ffffff;
+      position: relative;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .thumb-denim {
+      background: linear-gradient(135deg, #274c77 0%, #6096ba 100%);
+    }
+
+    .thumb-islamic {
+      background: linear-gradient(135deg, #093324 0%, #1b6b4c 100%);
+    }
+
+    .thumb-gold {
+      background: linear-gradient(135deg, #3b2f1e 0%, #99732f 100%);
+    }
+
+    .thumb-minimal {
+      background: linear-gradient(135deg, #334155 0%, #64748b 100%);
+    }
+
+    .thumb-tag {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(6px);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    .thumb-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.75rem;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+
+    .thumb-sub {
+      font-size: 0.8rem;
+      opacity: 0.9;
+    }
+
+    .card-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+
+    .card-desc {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .feature-list {
+      list-style: none;
+      margin-bottom: 18px;
+      font-size: 0.82rem;
+      color: #374151;
+    }
+
+    .feature-list li {
+      padding: 3px 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .feature-list li::before {
+      content: "✦";
+      color: var(--accent);
+      font-size: 0.78rem;
+    }
+
+    .price-row {
+      margin-top: auto;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+      margin-bottom: 14px;
+    }
+
+    .price {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .price-old {
+      font-size: 0.82rem;
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+
+    .card-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s;
+      border: none;
+      font-family: inherit;
+    }
+
+    .btn-preview {
+      background: #eaf2ee;
+      color: var(--primary-dark);
+    }
+
+    .btn-preview:hover {
+      background: #d8e7df;
+    }
+
+    .btn-order {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-order:hover {
+      background: var(--primary-dark);
+    }
+
+    /* Info Section */
+    .info-box {
+      margin-top: 48px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .info-item h3 {
+      font-size: 0.98rem;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+
+    .info-item p {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--primary-dark);
+      color: rgba(255, 255, 255, 0.85);
+      text-align: center;
+      padding: 28px 20px;
+      font-size: 0.84rem;
+    }
+
+    footer strong {
+      color: var(--accent-light);
+    }
+
+    footer a {
+      color: var(--accent-light);
+      text-decoration: none;
+    }
+  </style>
 </head>
 <body>
 
-<header>
-  <div class="wrap nav">
-    <a class="merek" href="#atas"><span class="logo"><img src="logosah.png" alt=""></span>S.A.H Wedding</a>
-    <nav aria-label="Menu utama">
-      <a class="link" href="#katalog">Katalog</a>
-      <a class="link" href="#cara-pesan">Cara pesan</a>
-      <a class="link" href="#kontak">Kontak</a>
-    </nav>
-  </div>
-</header>
+  <header>
+    <img src="logosah.png" alt="Logo S.A.H WEDDING" class="brand-logo" />
+    <div class="brand-badge">S.A.H WEDDING</div>
+    <h1>Katalog Undangan Digital</h1>
+    <p>Pilih desain undangan pernikahan digital impian Anda dengan fitur lengkap, animasi elegan, dan link khusus untuk setiap tamu.</p>
+    <a class="hero-btn" href="https://wa.me/6282280688504?text=Halo%20S.A.H%20WEDDING%2C%20saya%20ingin%20konsultasi%20pemesanan%20undangan%20digital." target="_blank">
+      Konsultasi & Pesan via WhatsApp
+    </a>
+  </header>
 
-<main id="atas">
-  <div class="hero">
-    <div class="wrap">
-      <div>
-        <h1>Undangan digital dan seserahan untuk hari bahagiamu</h1>
-        <p>S.A.H Wedding Service membuat undangan web, undangan video, dan seserahan yang rapi, indah, dan sesuai syariat.</p>
-        <a class="tombol" href="#katalog">Lihat katalog</a>
-        <a class="tombol garis" id="wa-hero" href="#kontak">Tanya via WhatsApp</a>
-      </div>
-      <div class="logo"><img src="logosah.png" alt="Logo S.A.H Wedding Service"></div>
+  <main class="container">
+    <!-- Filter Kategori -->
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filterCatalog('all', this)">Semua Koleksi</button>
+      <button class="filter-btn" onclick="filterCatalog('denim', this)">Denim & Lily</button>
+      <button class="filter-btn" onclick="filterCatalog('islamic', this)">Islamic Faceless</button>
+      <button class="filter-btn" onclick="filterCatalog('gold', this)">Luxury Gold</button>
+      <button class="filter-btn" onclick="filterCatalog('minimal', this)">Minimalis</button>
     </div>
-  </div>
 
-  <section id="katalog">
-    <div class="wrap">
-      <div class="judul">
-        <h2>Katalog layanan</h2>
-        <p>Pilih layanan, lalu pesan langsung lewat WhatsApp. Pesan akan terisi otomatis sesuai paket yang kamu pilih.</p>
-      </div>
-      <div class="filter" role="group" aria-label="Filter katalog">
-        <button aria-pressed="true" data-f="semua">Semua</button>
-        <button aria-pressed="false" data-f="web">Undangan web</button>
-        <button aria-pressed="false" data-f="video">Undangan video</button>
-        <button aria-pressed="false" data-f="seserahan">Seserahan</button>
-      </div>
-      <div class="grid" id="grid"></div>
-    </div>
-  </section>
+    <!-- Grid Katalog -->
+    <div class="catalog-grid" id="catalogGrid">
 
-  <section class="cara" id="cara-pesan">
-    <div class="wrap">
-      <div class="judul"><h2>Cara pesan</h2></div>
-      <ol class="langkah">
-        <li><h3>Pilih paket</h3><p>Pilih paket dari katalog dan klik tombol pesan.</p></li>
-        <li><h3>Kirim data acara</h3><p>Kirim nama mempelai, tanggal, lokasi, dan foto lewat WhatsApp.</p></li>
-        <li><h3>Cek contoh</h3><p>Kami kirim draf untuk kamu periksa dan revisi.</p></li>
-        <li><h3>Terima hasil</h3><p>Undangan atau seserahan jadi dan siap dibagikan.</p></li>
-      </ol>
-    </div>
-  </section>
-
-  <section class="kontak" id="kontak">
-    <div class="wrap">
-      <h2>Mau konsultasi dulu?</h2>
-      <p>Ceritakan konsep pernikahanmu, kami bantu pilihkan paket yang cocok.</p>
-      <a class="tombol" id="wa-kontak" href="#" target="_blank" rel="noopener">Chat WhatsApp</a>
-    </div>
-  </section>
-</main>
-
-<footer>&copy; <span id="tahun"></span> S.A.H Wedding Service</footer>
-
-<script>
-/* ====== UBAH DI SINI ====== */
-const NOMOR_WA = "6281234567890"; // ganti dengan nomor WhatsApp kamu, awali 62 tanpa + atau 0
-const KATALOG = [
-  {id:"web", nama:"Undangan Web Klasik", tag:"Web",
-   desc:"Satu halaman undangan dengan tampilan elegan dan mudah dibuka dari HP.",
-   fitur:["Info acara dan peta lokasi","Galeri foto","Hitung mundur hari H"], harga:""},
-  {id:"web", nama:"Undangan Web Premium", tag:"Web",
-   desc:"Undangan web lengkap dengan fitur interaktif untuk tamu.",
-   fitur:["Musik latar","Konfirmasi kehadiran (RSVP)","Nama tamu pada tautan"], harga:""},
-  {id:"video", nama:"Undangan Video Foto", tag:"Video",
-   desc:"Video undangan dari foto prewedding dengan teks dan musik.",
-   fitur:["Durasi sekitar 1 menit","Format vertikal untuk status","Revisi sesuai paket"], harga:""},
-  {id:"video", nama:"Undangan Video Animasi", tag:"Video",
-   desc:"Video undangan beranimasi dengan tema sesuai konsepmu.",
-   fitur:["Animasi teks dan ornamen","Musik pilihan","Format vertikal"], harga:""},
-  {id:"seserahan", nama:"Seserahan Paket Dasar", tag:"Seserahan",
-   desc:"Penataan seserahan dengan kotak dan dekorasi yang rapi.",
-   fitur:["Penataan dan dekorasi","Isi sesuai daftar permintaan","Siap diantar"], harga:""},
-  {id:"seserahan", nama:"Seserahan Paket Lengkap", tag:"Seserahan",
-   desc:"Seserahan dengan dekorasi penuh dan tema warna senada.",
-   fitur:["Dekorasi tema warna","Kartu ucapan","Dokumentasi foto"], harga:""}
-];
-/* ========================== */
-
-const grid = document.getElementById('grid');
-const wa = (teks) => `https://wa.me/${NOMOR_WA}?text=${encodeURIComponent(teks)}`;
-
-function tampil(filter){
-  grid.innerHTML = '';
-  KATALOG.filter(k => filter === 'semua' || k.id === filter).forEach(k => {
-    const el = document.createElement('article');
-    el.className = 'kartu';
-    const harga = k.harga ? k.harga : 'Tanya harga';
-    el.innerHTML = `
-      <div class="thumb ${k.id}"><span class="tag">${k.tag}</span></div>
-      <div class="isi">
-        <h3>${k.nama}</h3>
-        <p>${k.desc}</p>
-        <ul>${k.fitur.map(f => `<li>${f}</li>`).join('')}</ul>
-        <div class="harga">
-          <strong>${harga}</strong>
-          <a href="${wa(`Assalamu'alaikum, saya ingin memesan ${k.nama} dari S.A.H Wedding Service.`)}" target="_blank" rel="noopener">Pesan</a>
+      <!-- Item 1: Denim & Lily (Live Demo) -->
+      <div class="card" data-category="denim">
+        <div class="card-thumb thumb-denim">
+          <span class="thumb-tag">Best Seller</span>
+          <div class="thumb-title">Denim Lily</div>
+          <div class="thumb-sub">Animasi Kupu-kupu & Bunga Lili</div>
         </div>
-      </div>`;
-    grid.appendChild(el);
-  });
-}
+        <div class="card-body">
+          <h2 class="card-title">Royal Denim & Lily</h2>
+          <p class="card-desc">Nuansa biru denim lembut dengan animasi bunga lili mekar serta kupu-kupu biru-emas melayang.</p>
+          <ul class="feature-list">
+            <li>Animasi Bunga Lili & Kupu-kupu</li>
+            <li>Musik Latar & Countdown Timer</li>
+            <li>Nama Tamu Unlimited (?to=Nama)</li>
+            <li>Ucapan & RSVP Terintegrasi</li>
+          </ul>
+          <div class="price-row">
+            <span class="price">Rp75.000</span>
+            <span class="price-old">Rp120.000</span>
+          </div>
+          <div class="card-actions">
+            <a class="btn btn-preview" href="https://sahwedding.github.io/nurdanriandi/" target="_blank">Live Demo</a>
+            <a class="btn btn-order" href="https://wa.me/6282280688504?text=Halo%20S.A.H%20WEDDING%2C%20saya%20mau%20pesan%20tema%20*Royal%20Denim%20%26%20Lily*%20(Rp75.000)." target="_blank">Pesan Tema</a>
+          </div>
+        </div>
+      </div>
 
-document.querySelectorAll('.filter button').forEach(b => {
-  b.addEventListener('click', () => {
-    document.querySelectorAll('.filter button').forEach(x => x.setAttribute('aria-pressed', 'false'));
-    b.setAttribute('aria-pressed', 'true');
-    tampil(b.dataset.f);
-  });
-});
+      <!-- Item 2: Islamic Faceless -->
+      <div class="card" data-category="islamic">
+        <div class="card-thumb thumb-islamic">
+          <span class="thumb-tag">Favorit</span>
+          <div class="thumb-title">Sakinah Series</div>
+          <div class="thumb-sub">Tema Islami Tanpa Wajah (Faceless)</div>
+        </div>
+        <div class="card-body">
+          <h2 class="card-title">Islamic Faceless Emerald</h2>
+          <p class="card-desc">Desain syar'i elegan dengan ilustrasi pasangan tanpa wajah, kutipan ayat Al-Qur'an, dan navigasi rapi.</p>
+          <ul class="feature-list">
+            <li>Ilustrasi Pengantin Faceless</li>
+            <li>Teks Arab & Doa Pengantin</li>
+            <li>Amplop Digital & Peta Lokasi</li>
+            <li>Panel Generator Link Tamu</li>
+          </ul>
+          <div class="price-row">
+            <span class="price">Rp65.000</span>
+            <span class="price-old">Rp100.000</span>
+          </div>
+          <div class="card-actions">
+            <a class="btn btn-preview" href="https://wa.me/6282280688504?text=Halo%20S.A.H%20WEDDING%2C%20boleh%20minta%20link%20demo%20tema%20*Islamic%20Faceless%20Emerald*%3F" target="_blank">Minta Demo</a>
+            <a class="btn btn-order" href="https://wa.me/6282280688504?text=Halo%20S.A.H%20WEDDING%2C%20saya%20mau%20pesan%20tema%20*Islamic%20Faceless%20Emerald*%20(Rp65.000)." target="_blank">Pesan Tema</a>
+          </div>
+        </div>
+      </div>
 
-const sapa = wa("Assalamu'alaikum, saya ingin bertanya tentang layanan S.A.H Wedding Service.");
-['wa-hero','wa-kontak'].forEach(id => {
-  const a = document.getElementById(id);
-  a.href = sapa; a.target = '_blank'; a.rel = 'noopener';
-});
-document.getElementById('tahun').textContent = new Date().getFullYear();
-tampil('semua');
-</script>
+      <!-- Item 3: Luxury Gold -->
+      <div class="card" data-category="gold">
+        <div class="card-thumb thumb-gold">
+          <span class="thumb-tag">Eksklusif</span>
+          <div class="thumb-title">Classic Gold</div>
+          <div class="thumb-sub">Kesan Mewah & Hangat</div>
+        </div>
+        <div class="card-body">
+          <h2 class="card-title">Adat & Luxury Gold</h2>
+          <p class="card-desc">Kombinasi warna emas mewah dan cokelat gelap, cocok untuk acara resepsi gedung maupun adat daerah.</p>
+          <ul class="feature-list">
+            <li>Galeri Foto & Love Story</li>
+            <li>Navigasi Google Maps</li>
+            <li>Amplop Digital / QRIS</li>
+            <li>Revisi Data Ringan Gratis</li>
+          </ul>
+          <div class="price-row">
+            <span class="price">Rp85.000</span>
+            <span class="price-old">Rp150.000</span>
+          </div>
+          <div class="card-actions">
+            <a class="btn btn-preview" href="https://wa.me/6282280688504?text=Halo%20S.A.H%20WEDDING%2C%20boleh%20minta%20link%20demo%20tema%20*Adat%20%26%20Luxury%20Gold*%3F" target="_blank">Minta Demo</a>
+            <a class="btn btn-order" href="https://wa.me/6282280688504?text=Halo%20S.A.H%20WEDDING%2C%20saya%20mau%20pesan%20tema%20*Adat%20%26%20Luxury%20Gold*%20(Rp85.000)." target="_blank">Pesan Tema</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Item 4: Minimalis -->
+      <div class="card" data-category="minimal">
+        <div class="card-thumb thumb-minimal">
+          <span class="thumb-tag">Simple</span>
+          <div class="thumb-title">Slate Minimal</div>
+          <div class="thumb-sub">Bersih, Modern & Cepat</div>
+        </div>
+        <div class="card-body">
+          <h2 class="card-title">Gen Z Minimalis Modern</h2>
+          <p class="card-desc">Tampilan simpel, ringan dibuka di semua HP, dengan fokus pada tipografi bersih dan tata letak estetis.</p>
+          <ul class="feature-list">
+            <li>Loading Super Cepat</li>
+            <li>Kalender Pengingat Acara</li>
+            <li>Ucapan & Konfirmasi Hadir</li>
+            <li>Format Link Share WhatsApp</li>
+          </ul>
+          <div class="price-row">
+            <span class="price">Rp50.000</span>
+            <span class="price-old">Rp85.000</span>
+          </div>
+          <div class="card-actions">
+            <a class="btn btn-preview" href="https://wa.me/6282280688504?text=Halo%20S.A.H%20WEDDING%2C%20boleh%20minta%20link%20demo%20tema%20*Gen%20Z%20Minimalis%20Modern*%3F" target="_blank">Minta Demo</a>
+            <a class="btn btn-order" href="https://wa.me/6282280688504?text=Halo%20S.A.H%20WEDDING%2C%20saya%20mau%20pesan%20tema%20*Gen%20Z%20Minimalis%20Modern*%20(Rp50.000)." target="_blank">Pesan Tema</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Alur Pemesanan -->
+    <section class="info-box">
+      <div class="info-item">
+        <h3>1. Pilih Desain Tema</h3>
+        <p>Telusuri katalog di atas dan klik <strong>Live Demo</strong> atau <strong>Pesan Tema</strong> sesuai konsep acara Anda.</p>
+      </div>
+      <div class="info-item">
+        <h3>2. Kirim Data Acara</h3>
+        <p>Kirimkan nama kedua mempelai, orang tua, tanggal, lokasi maps, foto (opsional), dan pilihan lagu.</p>
+      </div>
+      <div class="info-item">
+        <h3>3. Siap Sebar Link</h3>
+        <p>Undangan aktif lengkap dengan panel admin khusus untuk membuat link nama tamu tanpa batas.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 <strong>S.A.H WEDDING</strong> — Layanan Undangan Digital</p>
+    <p>Pemesanan & Informasi: <a href="https://wa.me/6282280688504" target="_blank">0822-8068-8504</a></p>
+  </footer>
+
+  <script>
+    function filterCatalog(category, btnElement) {
+      const buttons = document.querySelectorAll('.filter-btn');
+      buttons.forEach(btn => btn.classList.remove('active'));
+      btnElement.classList.add('active');
+
+      const cards = document.querySelectorAll('.card');
+      cards.forEach(card => {
+        if (category === 'all' || card.getAttribute('data-category') === category) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+  </script>
 </body>
 </html>
