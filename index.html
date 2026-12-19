@@ -4,20 +4,31 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Katalog Undangan Digital — S.A.H WEDDING</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="logosah.png" />
+
+  <!-- Preview WhatsApp / Social Media -->
+  <meta property="og:title" content="Katalog Undangan Digital — S.A.H WEDDING" />
+  <meta property="og:description" content="Pilih desain undangan pernikahan digital impian Anda dengan fitur lengkap, animasi elegan, dan link khusus untuk setiap tamu." />
+  <meta property="og:image" content="https://sahwedding.github.io/logosah.png" />
+  <meta property="og:url" content="https://sahwedding.github.io/" />
+  <meta property="og:type" content="website" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --primary: #1e3a5f;      /* Deep Denim Blue */
-      --primary-dark: #132640;
-      --accent: #c99a3b;       /* Elegant Gold */
+      --primary: #0f4c36;      /* Emerald sesuai logo S.A.H */
+      --primary-dark: #093324;
+      --accent: #c9a959;       /* Gold sesuai lingkaran logo */
       --accent-light: #f3e6c8;
-      --bg: #f8f9fb;
+      --bg: #f6f8f7;
       --card-bg: #ffffff;
       --text: #1f2937;
       --muted: #6b7280;
-      --border: #e5e7eb;
+      --border: #e2e8e4;
     }
 
     * {
@@ -38,7 +49,7 @@
     header {
       background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
       color: #ffffff;
-      padding: 48px 20px 64px;
+      padding: 44px 20px 68px;
       text-align: center;
       position: relative;
       overflow: hidden;
@@ -55,16 +66,28 @@
       border-radius: 50% 50% 0 0 / 100% 100% 0 0;
     }
 
+    .brand-logo {
+      width: 100px;
+      height: 100px;
+      object-fit: cover;
+      border-radius: 50%;
+      margin: 0 auto 14px;
+      display: block;
+      border: 2.5px solid var(--accent);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+      background-color: #0f4c36;
+    }
+
     .brand-badge {
       display: inline-block;
-      padding: 6px 16px;
-      border: 1px solid rgba(201, 154, 59, 0.6);
+      padding: 5px 16px;
+      border: 1px solid rgba(201, 169, 89, 0.65);
       border-radius: 999px;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       letter-spacing: 2px;
       text-transform: uppercase;
       color: var(--accent-light);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     header h1 {
@@ -87,14 +110,14 @@
       align-items: center;
       gap: 8px;
       background: var(--accent);
-      color: #ffffff;
+      color: #093324;
       text-decoration: none;
-      padding: 12px 24px;
+      padding: 12px 26px;
       border-radius: 999px;
-      font-weight: 600;
+      font-weight: 700;
       font-size: 0.92rem;
       transition: transform 0.2s, opacity 0.2s;
-      box-shadow: 0 8px 20px rgba(201, 154, 59, 0.35);
+      box-shadow: 0 8px 20px rgba(201, 169, 89, 0.35);
     }
 
     .hero-btn:hover {
@@ -150,7 +173,7 @@
       border-radius: 18px;
       overflow: hidden;
       border: 1px solid var(--border);
-      box-shadow: 0 4px 18px rgba(19, 38, 64, 0.05);
+      box-shadow: 0 4px 18px rgba(9, 51, 36, 0.05);
       display: flex;
       flex-direction: column;
       transition: transform 0.25s, box-shadow 0.25s;
@@ -158,7 +181,7 @@
 
     .card:hover {
       transform: translateY(-4px);
-      box-shadow: 0 12px 28px rgba(19, 38, 64, 0.1);
+      box-shadow: 0 12px 28px rgba(9, 51, 36, 0.12);
     }
 
     .card-thumb {
@@ -178,7 +201,7 @@
     }
 
     .thumb-islamic {
-      background: linear-gradient(135deg, #1b4332 0%, #2d6a4f 100%);
+      background: linear-gradient(135deg, #093324 0%, #1b6b4c 100%);
     }
 
     .thumb-gold {
@@ -299,12 +322,12 @@
     }
 
     .btn-preview {
-      background: #eef2f6;
+      background: #eaf2ee;
       color: var(--primary-dark);
     }
 
     .btn-preview:hover {
-      background: #e2e8f0;
+      background: #d8e7df;
     }
 
     .btn-order {
@@ -342,7 +365,7 @@
     /* Footer */
     footer {
       background: var(--primary-dark);
-      color: rgba(255, 255, 255, 0.82);
+      color: rgba(255, 255, 255, 0.85);
       text-align: center;
       padding: 28px 20px;
       font-size: 0.84rem;
@@ -361,6 +384,7 @@
 <body>
 
   <header>
+    <img src="logosah.png" alt="Logo S.A.H WEDDING" class="brand-logo" />
     <div class="brand-badge">S.A.H WEDDING</div>
     <h1>Katalog Undangan Digital</h1>
     <p>Pilih desain undangan pernikahan digital impian Anda dengan fitur lengkap, animasi elegan, dan link khusus untuk setiap tamu.</p>
@@ -516,12 +540,10 @@
 
   <script>
     function filterCatalog(category, btnElement) {
-      // Update tombol aktif
       const buttons = document.querySelectorAll('.filter-btn');
       buttons.forEach(btn => btn.classList.remove('active'));
       btnElement.classList.add('active');
 
-      // Filter kartu
       const cards = document.querySelectorAll('.card');
       cards.forEach(card => {
         if (category === 'all' || card.getAttribute('data-category') === category) {
