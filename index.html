@@ -8,7 +8,7 @@
   <!-- Favicon & Preview WhatsApp -->
   <link rel="icon" type="image/png" href="logosah.png" />
   <meta property="og:title" content="Katalog Undangan Digital — S.A.H WEDDING" />
-  <meta property="og:description" content="Berbagi momen spesial dengan mudah, elegan, dan cepat. Pilih desain undangan pernikahan digital impian Anda." />
+  <meta property="og:description" content="Berbagi momen spesial dengan mudah, elegan, dan cepat. Pilih desain undangan pernikahan & khitanan digital impian Anda." />
   <meta property="og:image" content="https://sahwedding.github.io/logosah.png" />
   <meta property="og:url" content="https://sahwedding.github.io/" />
   <meta property="og:type" content="website" />
@@ -369,6 +369,7 @@
     .card:hover .thumb-bg { transform: scale(1.06); }
 
     .thumb-denim { background: linear-gradient(135deg, #274c77 0%, #6096ba 100%); }
+    .thumb-khitan { background: linear-gradient(135deg, #0b2545 0%, #1d4ed8 100%); }
     .thumb-islamic { background: linear-gradient(135deg, #093324 0%, #1b6b4c 100%); }
     .thumb-gold { background: linear-gradient(135deg, #3b2f1e 0%, #99732f 100%); }
     .thumb-vintage { background: linear-gradient(135deg, #5c3d2e 0%, #a26769 100%); }
@@ -570,7 +571,7 @@
           <span>S.A.H WEDDING</span>
         </div>
         <h1>Undangan Digital <span>Elegan &amp; Praktis</span></h1>
-        <p>Berbagi momen spesial lebih mudah, cepat, dan berkesan. Lengkap dengan animasi halus, musik pilihan, RSVP, dan link nama tamu tak terbatas.</p>
+        <p>Berbagi momen spesial lebih mudah, cepat, dan berkesan. Tersedia undangan pernikahan &amp; khitanan lengkap dengan animasi halus, musik pilihan, RSVP, dan link nama tamu tak terbatas.</p>
         <div class="hero-cta-group">
           <a class="btn-gold" href="#katalog">Lihat Katalog</a>
           <a class="btn-outline-light" href="https://wa.me/6282280688504?text=Halo%20S.A.H%20WEDDING%2C%20saya%20ingin%20konsultasi%20pemesanan%20undangan%20digital." target="_blank">Pesan via WhatsApp</a>
@@ -619,7 +620,7 @@
     <section id="katalog">
       <div class="section-head reveal">
         <h2>Pilihan Tema Undangan</h2>
-        <p>Tersedia pilihan desain <strong>Dengan Foto</strong> maupun <strong>Tanpa Foto (Faceless)</strong></p>
+        <p>Tersedia desain <strong>Pernikahan</strong> (Dengan Foto / Tanpa Foto) maupun <strong>Khitanan</strong></p>
       </div>
 
       <div class="filter-bar reveal">
@@ -627,10 +628,11 @@
         <button class="filter-btn" onclick="filterCatalog('tanpa-foto', this)">Tanpa Foto (Faceless)</button>
         <button class="filter-btn" onclick="filterCatalog('dengan-foto', this)">Dengan Foto</button>
         <button class="filter-btn" onclick="filterCatalog('adat', this)">Adat &amp; Luxury</button>
+        <button class="filter-btn" onclick="filterCatalog('khitanan', this)">Khitanan</button>
       </div>
 
       <div class="catalog-grid">
-        <!-- Tema 1 -->
+        <!-- Tema 1: Royal Denim & Lily -->
         <div class="card reveal" data-category="tanpa-foto">
           <div class="card-thumb">
             <div class="thumb-bg thumb-denim"></div>
@@ -655,7 +657,32 @@
           </div>
         </div>
 
-        <!-- Tema 2 -->
+        <!-- Tema 2: Khitanan Gabriel Elwinata (LIVE DEMO) -->
+        <div class="card reveal" data-category="khitanan dengan-foto">
+          <div class="card-thumb">
+            <div class="thumb-bg thumb-khitan"></div>
+            <span class="badge-type">Khitanan</span>
+            <span class="badge-disc">Disc. 35%</span>
+            <div class="card-thumb-content">
+              <div class="thumb-title">Football Blue</div>
+              <div class="thumb-sub">Walimatul Khitan — Gabriel Elwinata</div>
+            </div>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Khitanan Tema Bola Biru</h3>
+            <p class="card-desc">Undangan khitanan ceria bernuansa biru sepak bola dengan animasi bola berputar, RSVP, dan galeri foto.</p>
+            <div class="price-row">
+              <span class="price">Rp65.000</span>
+              <span class="price-old">Rp100.000</span>
+            </div>
+            <div class="card-actions">
+              <button class="btn btn-preview" onclick="openPreview('https://sahwedding.github.io/Gabrielwinata/', 'Khitanan — Gabriel Elwinata')">Live Demo</button>
+              <a class="btn btn-order" href="https://wa.me/6282280688504?text=Halo%20S.A.H%20WEDDING%2C%20saya%20mau%20pesan%20tema%20*Khitanan%20Bola%20Biru*%20(Rp65.000)." target="_blank">Pesan</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tema 3: Islamic Faceless -->
         <div class="card reveal" data-category="tanpa-foto">
           <div class="card-thumb">
             <div class="thumb-bg thumb-islamic"></div>
@@ -680,7 +707,7 @@
           </div>
         </div>
 
-        <!-- Tema 3 -->
+        <!-- Tema 4: Luxury Gold -->
         <div class="card reveal" data-category="dengan-foto adat">
           <div class="card-thumb">
             <div class="thumb-bg thumb-gold"></div>
@@ -705,7 +732,7 @@
           </div>
         </div>
 
-        <!-- Tema 4 -->
+        <!-- Tema 5: Vintage Rose -->
         <div class="card reveal" data-category="dengan-foto">
           <div class="card-thumb">
             <div class="thumb-bg thumb-vintage"></div>
@@ -730,7 +757,7 @@
           </div>
         </div>
 
-        <!-- Tema 5 -->
+        <!-- Tema 6: Minimalis -->
         <div class="card reveal" data-category="tanpa-foto">
           <div class="card-thumb">
             <div class="thumb-bg thumb-minimal"></div>
